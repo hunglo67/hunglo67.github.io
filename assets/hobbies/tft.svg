@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Teamfight Tactics">
+<defs>
+ <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f2b33d"/><stop offset="1" stop-color="#a8641a"/></linearGradient>
+ <radialGradient id="tglow" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#8a5cf6" stop-opacity=".55"/><stop offset="1" stop-color="#8a5cf6" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="64" cy="66" r="60" fill="url(#tglow)"/>
+<polygon points="77.51,77.80 64.00,85.60 50.49,77.80 50.49,62.20 64.00,54.40 77.51,62.20" fill="#3b1f6e" stroke="#8a5cf6" stroke-width="1.6"/><polygon points="48.07,77.80 34.56,85.60 21.05,77.80 21.05,62.20 34.56,54.40 48.07,62.20" fill="#21124a" stroke="#8a5cf6" stroke-width="1.6"/><polygon points="106.95,77.80 93.44,85.60 79.93,77.80 79.93,62.20 93.44,54.40 106.95,62.20" fill="#21124a" stroke="#8a5cf6" stroke-width="1.6"/><polygon points="62.79,52.30 49.28,60.10 35.77,52.30 35.77,36.70 49.28,28.90 62.79,36.70" fill="#2a175c" stroke="#8a5cf6" stroke-width="1.6"/><polygon points="92.23,52.30 78.72,60.10 65.21,52.30 65.21,36.70 78.72,28.90 92.23,36.70" fill="#2a175c" stroke="#8a5cf6" stroke-width="1.6"/><polygon points="62.79,103.30 49.28,111.10 35.77,103.30 35.77,87.70 49.28,79.90 62.79,87.70" fill="#2a175c" stroke="#8a5cf6" stroke-width="1.6"/><polygon points="92.23,103.30 78.72,111.10 65.21,103.30 65.21,87.70 78.72,79.90 92.23,87.70" fill="#2a175c" stroke="#8a5cf6" stroke-width="1.6"/>
+<g transform="translate(64 64)">
+ <ellipse cx="0" cy="17" rx="15" ry="4" fill="#000" opacity=".45"/>
+ <path d="M-13 14h26l-3-7h-20z" fill="url(#tg)"/>
+ <path d="M-8 7c1-7 3-12 3-17h10c0 5 2 10 3 17z" fill="url(#tg)"/>
+ <circle cx="0" cy="-15" r="7.5" fill="url(#tg)"/>
+ <path d="M-11 -22-7 -31-3.5 -25 0 -34 3.5 -25 7 -31 11 -22z" fill="url(#tg)"/>
+ <circle cx="0" cy="-30" r="1.8" fill="#22D37A"/>
+</g>
+</svg>

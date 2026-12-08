@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Liên Minh Huyền Thoại">
+<defs>
+ <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e6d2"/><stop offset=".45" stop-color="#c8aa6e"/><stop offset="1" stop-color="#785a28"/></linearGradient>
+ <linearGradient id="ls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ac8b9"/><stop offset="1" stop-color="#005a82"/></linearGradient>
+ <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#9aa4ad"/></linearGradient>
+</defs>
+<g transform="rotate(-40 64 64)"><rect x="61" y="6" width="6" height="84" rx="1" fill="url(#lb)"/><path d="M61 6 64 0 67 6Z" fill="#f4f4f4"/><rect x="50" y="88" width="28" height="6" rx="2" fill="url(#lg)"/><rect x="61" y="94" width="6" height="20" rx="2" fill="#5b3f1c"/><circle cx="64" cy="117" r="4.5" fill="url(#lg)"/></g>
+<g transform="rotate(40 64 64)"><rect x="61" y="6" width="6" height="84" rx="1" fill="url(#lb)"/><path d="M61 6 64 0 67 6Z" fill="#f4f4f4"/><rect x="50" y="88" width="28" height="6" rx="2" fill="url(#lg)"/><rect x="61" y="94" width="6" height="20" rx="2" fill="#5b3f1c"/><circle cx="64" cy="117" r="4.5" fill="url(#lg)"/></g>
+<path d="M64 26 96 36V62C96 84 82 98 64 106 46 98 32 84 32 62V36Z" fill="url(#lg)"/>
+<path d="M64 33 89 41V62C89 80 78 92 64 98.5 50 92 39 80 39 62V41Z" fill="#0a1428"/>
+<path d="M64 40 83 46V62C83 76 75 86 64 91.5 53 86 45 76 45 62V46Z" fill="url(#ls)" opacity=".9"/>
+<path d="M64 48 70 62 64 80 58 62Z" fill="#f0e6d2"/>
+<circle cx="64" cy="62" r="3.2" fill="#0a1428"/>
+</svg>

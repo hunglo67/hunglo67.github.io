@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugo Lo — Lò Văn Hùng · Creative Freelancer</title>
+<meta name="description" content="Hugo Lo (Lò Văn Hùng) — người làm tự do đến từ Lai Châu: làm website, thiết kế, hỗ trợ visa Nga · Trung Quốc, xe ôm liên tỉnh và nông sản. Liên hệ qua Zalo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hugo Lo — Lò Văn Hùng · Creative Freelancer">
+<meta property="og:description" content="Web · Thiết kế · Visa · Xe liên tỉnh · Nông sản — việc gì cần, cứ nhắn mình.">
+<link rel="canonical" href="https://hunglo67.github.io/">
+<link rel="alternate" hreflang="vi" href="https://hunglo67.github.io/?lang=vi">
+<link rel="alternate" hreflang="en" href="https://hunglo67.github.io/?lang=en">
+<link rel="alternate" hreflang="ru" href="https://hunglo67.github.io/?lang=ru">
+<link rel="alternate" hreflang="x-default" href="https://hunglo67.github.io/">
+<meta property="og:url" content="https://hunglo67.github.io/">
+<meta property="og:image" content="https://hunglo67.github.io/assets/avatar/github-avatar.png">
+<meta property="og:image:width" content="460">
+<meta property="og:image:height" content="460">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23000'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23EDEAE3'%3EHL%3C/text%3E%3Ccircle cx='50' cy='14' r='6' fill='%2322D37A'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --bg:#000000; --surface:#0C0C0C; --surface-2:#161616;
+  --line:rgba(237,234,227,.10); --line-strong:rgba(237,234,227,.22);
+  --text:#EDEAE3; --text-muted:#A9A7B2; --text-subtle:#9D9BA7; --text-deco:#6F6D7A;
+  /* Accent chính: Emerald #22D37A trên nền đen. Thay thế: xanh dương #3D8BFF; --accent-rgb:61,139,255 (bản lưu: index.blue.html) */
+  --accent:#22D37A; --accent-rgb:34,211,122; --accent-ink:#000000;
+  --accent-soft:rgba(var(--accent-rgb),.14);
+
+  --f-display:"Manrope", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --fs-hero:clamp(4.25rem, 18.5vw, 11.5rem);
+  --fs-h2:clamp(2.25rem, 6vw, 4.25rem);
+  --fs-h3:clamp(1.2rem, 2vw, 1.5rem);
+  --fs-lead:clamp(1.125rem, 1.7vw, 1.375rem);
+  --fs-small:.875rem; --fs-mono:.78rem;
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px;
+  --gutter:clamp(20px, 5vw, 64px);
+  --section-y:clamp(80px, 10vw, 136px);
+  --maxw:1200px;
+  --r-sm:6px; --r-md:14px; --r-pill:999px;
+
+  --dur-fast:150ms; --dur-base:300ms; --dur-slow:800ms;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+/* ================= BASE ================= */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-padding-top:80px}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--f-body); font-size:1rem; line-height:1.65; font-weight:400;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body.menu-open{overflow:hidden}
+/* film grain */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:100; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img,svg,canvas{display:block}
+a{color:inherit}
+h1,h2,h3{margin:0; font-family:var(--f-display); font-weight:700; letter-spacing:-.03em; line-height:1.02}
+p{margin:0}
+ul,ol{margin:0; padding:0; list-style:none}
+::selection{background:var(--accent); color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+.wrap{width:100%; max-width:calc(var(--maxw) + var(--gutter)*2); margin-inline:auto; padding-inline:var(--gutter)}
+.mono{font-family:var(--f-mono); font-size:var(--fs-mono); letter-spacing:.05em; text-transform:uppercase}
+.sr-only{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+.skip{position:absolute; left:var(--s-4); top:-60px; z-index:200; background:var(--accent); color:var(--accent-ink);
+  padding:var(--s-3) var(--s-4); border-radius:var(--r-sm); font-weight:600; text-decoration:none; transition:top var(--dur-base) var(--ease-out)}
+.skip:focus{top:var(--s-4)}
+
+/* ================= NAV ================= */
+.site-header{position:fixed; inset:0 0 auto 0; z-index:50; transition:background var(--dur-base), border-color var(--dur-base), backdrop-filter var(--dur-base);
+  border-bottom:1px solid transparent}
+.site-header.is-scrolled{background:rgba(0,0,0,.72); backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%); border-color:var(--line)}
+.nav{display:flex; align-items:center; justify-content:space-between; height:68px}
+.logo{display:inline-flex; align-items:center; gap:var(--s-3); text-decoration:none; font-weight:500}
+.logo-mark{display:grid; place-items:center; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line-strong); font-family:var(--f-display); font-weight:700; font-size:.95rem; letter-spacing:-.02em; position:relative}
+.logo-mark::after{content:""; position:absolute; right:3px; top:3px; width:7px; height:7px; border-radius:50%; background:var(--accent)}
+.logo-name{font-family:var(--f-display); font-size:1.05rem; letter-spacing:-.01em}
+.nav-links{display:none; gap:var(--s-1)}
+.nav-links a{position:relative; text-decoration:none; color:var(--text-muted); font-size:.95rem; font-weight:500; padding:var(--s-2) var(--s-3); border-radius:var(--r-pill);
+  transition:color var(--dur-fast)}
+.nav-links a:hover, .nav-links a[aria-current="true"]{color:var(--text)}
+.nav-links a[aria-current="true"]::before{content:""; position:absolute; left:50%; bottom:2px; width:4px; height:4px; margin-left:-2px; border-radius:50%; background:var(--accent)}
+.menu-btn{display:inline-flex; align-items:center; gap:var(--s-2); min-height:44px; padding:0 var(--s-4); border-radius:var(--r-pill);
+  background:transparent; color:var(--text); border:1px solid var(--line-strong); font:500 .85rem var(--f-body); cursor:pointer}
+.menu-btn .bars{width:16px; height:10px; position:relative}
+.menu-btn .bars::before,.menu-btn .bars::after{content:""; position:absolute; left:0; right:0; height:1.5px; background:currentColor; transition:transform var(--dur-base) var(--ease-out), top var(--dur-base)}
+.menu-btn .bars::before{top:1px} .menu-btn .bars::after{top:7px}
+.menu-btn[aria-expanded="true"] .bars::before{top:4px; transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars::after{top:4px; transform:rotate(-45deg)}
+
+.mobile-menu{position:fixed; inset:0; z-index:40; background:var(--bg); padding:100px var(--gutter) var(--s-7);
+  display:flex; flex-direction:column; justify-content:space-between; visibility:hidden; opacity:0;
+  transition:opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base)}
+.mobile-menu.is-open{visibility:visible; opacity:1; transition:opacity var(--dur-base) var(--ease-out)}
+.mobile-menu ol{counter-reset:m}
+.mobile-menu li{counter-increment:m; border-bottom:1px solid var(--line)}
+.mobile-menu a{display:flex; align-items:baseline; gap:var(--s-4); padding:var(--s-4) 0; text-decoration:none;
+  font-family:var(--f-display); font-weight:600; font-size:clamp(1.9rem, 8vw, 2.6rem); letter-spacing:-.03em}
+.mobile-menu a::before{content:"0" counter(m); font-family:var(--f-mono); font-size:.75rem; color:var(--accent); letter-spacing:.08em}
+.mobile-menu .mono{color:var(--text-subtle)}
+
+@media (min-width:900px){
+  .nav-links{display:flex}
+  .menu-btn,.mobile-menu{display:none}
+}
+
+/* ================= HERO ================= */
+.hero{position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; isolation:isolate}
+.hero canvas{position:absolute; inset:0; width:100%; height:100%; z-index:-2}
+.hero::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 15% 85%, rgba(0,0,0,.78) 0%, rgba(0,0,0,.3) 50%, rgba(0,0,0,0) 80%),
+    linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, var(--bg) 100%)}
+.hero-inner{padding-top:120px; padding-bottom:var(--s-7)}
+.eyebrow{display:inline-flex; align-items:center; gap:var(--s-3); color:var(--text-muted); margin-bottom:var(--s-5)}
+.eyebrow .dot{width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft)}
+.hero h1{font-size:var(--fs-hero); font-weight:700; letter-spacing:-.045em; line-height:.86; margin-left:-.04em}
+.hero h1 .accent{color:var(--accent)}
+.hero-sub{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3) var(--s-5); margin-top:var(--s-5)}
+.vn-name{font-family:var(--f-display); font-weight:500; font-size:clamp(1.25rem, 2.6vw, 1.9rem); letter-spacing:-.02em; color:var(--text)}
+.vn-name::before{content:""; display:inline-block; width:40px; height:1px; background:var(--text-deco); vertical-align:middle; margin-right:var(--s-3)}
+.tagline{max-width:34ch; margin-top:var(--s-5); font-size:var(--fs-lead); color:var(--text-muted); line-height:1.5; font-weight:400}
+.tagline strong{color:var(--text); font-weight:500}
+.cta{display:flex; flex-wrap:wrap; gap:var(--s-3); margin-top:var(--s-6)}
+.btn{display:inline-flex; align-items:center; gap:var(--s-2); min-height:48px; padding:0 var(--s-5); border-radius:var(--r-pill);
+  font:500 .95rem var(--f-body); text-decoration:none; border:1px solid transparent; cursor:pointer;
+  transition:transform var(--dur-base) var(--ease-out), background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast)}
+.btn svg{width:16px; height:16px; transition:transform var(--dur-base) var(--ease-out)}
+.btn-primary{background:var(--accent); color:var(--accent-ink); font-weight:600}
+.btn-primary:hover{background:#4ADE93}
+.btn-primary:hover svg{transform:translateY(2px)}
+.btn-ghost{border-color:var(--line-strong); color:var(--text); background:rgba(0,0,0,.4); backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--text); }
+.btn-ghost:hover svg{transform:translate(2px,-2px)}
+.btn:active{transform:scale(.97)}
+.hero-meta{display:grid; grid-template-columns:1fr 1fr; gap:var(--s-4); margin-top:var(--s-8); padding-top:var(--s-5); border-top:1px solid var(--line); color:var(--text-subtle)}
+.hero-meta span b{display:block; color:var(--text-deco); font-weight:400; margin-bottom:2px}
+.hero-meta .hint{display:none}
+.scroll-cue{display:none}
+@media (min-width:768px){
+  .hero-meta{grid-template-columns:repeat(4, auto); justify-content:space-between}
+  .scroll-cue{display:inline-flex; align-items:center; gap:var(--s-2)}
+  .scroll-cue i{display:block; width:1px; height:28px; background:linear-gradient(var(--accent), transparent); transform-origin:top}
+}
+@media (pointer:fine){ .hero-meta .hint{display:block} }
+@media (prefers-reduced-motion:no-preference){
+  .scroll-cue i{animation:cue 2.4s var(--ease-out) infinite}
+  @keyframes cue{0%{transform:scaleY(0)} 50%{transform:scaleY(1)} 100%{transform:scaleY(1); opacity:0}}
+}
+
+/* ================= SECTIONS ================= */
+.section{padding-block:var(--section-y); position:relative}
+.section + .section{border-top:1px solid var(--line)}
+.sec-head{display:grid; gap:var(--s-4); margin-bottom:var(--s-8)}
+.sec-label{display:inline-flex; gap:var(--s-3); color:var(--text-muted); font-size:.85rem}
+.sec-label .n{color:var(--accent)}
+.sec-title{font-size:var(--fs-h2); max-width:16ch}
+.sec-title em{font-style:normal; color:var(--text-deco)}
+.sec-intro{color:var(--text-muted); max-width:56ch; font-size:var(--fs-lead); font-weight:300; line-height:1.55}
+@media (min-width:1024px){
+  .sec-head{grid-template-columns:5fr 7fr; align-items:end; column-gap:var(--s-7)}
+  .sec-head .sec-label{grid-column:1/-1}
+}
+
+/* ---- About ---- */
+.about-grid{display:grid; gap:var(--s-7)}
+.statement{font-family:var(--f-display); font-weight:600; font-size:clamp(1.9rem, 4.4vw, 3.4rem); line-height:1.08; letter-spacing:-.03em}
+.statement span{color:var(--accent)}
+.about-body p{color:var(--text-muted); max-width:60ch}
+.about-body p + p{margin-top:var(--s-4)}
+.about-body p strong{color:var(--text); font-weight:500}
+.route{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2) var(--s-3); margin-top:var(--s-6); color:var(--text-muted)}
+.route .stop{display:inline-flex; align-items:center; gap:var(--s-2); padding:var(--s-2) var(--s-4); border:1px solid var(--line-strong); border-radius:var(--r-pill); color:var(--text)}
+.route .stop::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--accent)}
+.route .arrow{color:var(--text-deco)}
+.facts{display:grid; grid-template-columns:1fr 1fr; margin-top:var(--s-7); border-top:1px solid var(--line)}
+.facts div{padding:var(--s-4) 0; border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){padding-right:var(--s-4)}
+.facts dt{color:var(--text-subtle); margin-bottom:var(--s-1)}
+.facts dd{margin:0; font-weight:500}
+@media (min-width:1024px){
+  .about-grid{grid-template-columns:5fr 6fr; column-gap:var(--s-9)}
+  .statement{position:sticky; top:120px; align-self:start}
+}
+
+/* ---- Timeline ---- */
+.timeline{position:relative; display:grid; gap:var(--s-4); counter-reset:tl}
+.timeline::before{content:""; position:absolute; left:7px; top:10px; bottom:10px; width:1px;
+  background:linear-gradient(to bottom, var(--line-strong), var(--accent) 70%, var(--line-strong))}
+.tl-item{position:relative; padding-left:var(--s-7)}
+.tl-item::before{content:""; position:absolute; left:2px; top:26px; width:11px; height:11px; border-radius:50%;
+  background:var(--bg); border:1.5px solid var(--text-deco); transition:border-color var(--dur-base), background var(--dur-base)}
+.tl-item:last-child::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 5px var(--accent-soft)}
+.tl-item:hover::before{border-color:var(--accent)}
+.tl-card{display:grid; gap:var(--s-2); padding:var(--s-5); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface);
+  transition:border-color var(--dur-base), background var(--dur-base)}
+.tl-item:hover .tl-card{border-color:var(--line-strong); background:var(--surface-2)}
+.tl-year{color:var(--accent)}
+.tl-card h3{font-size:var(--fs-h3); letter-spacing:-.02em; line-height:1.25}
+.tl-ru{font-size:.88rem; color:var(--text-subtle); line-height:1.5}
+.tl-tags{display:flex; flex-wrap:wrap; gap:var(--s-2); margin-top:var(--s-2)}
+.tag{display:inline-flex; align-items:center; padding:2px 10px; border-radius:var(--r-pill); border:1px solid var(--line-strong);
+  font-size:.8rem; color:var(--text-muted); line-height:1.6}
+.tag.place{border-color:transparent; background:var(--accent-soft); color:var(--text)}
+abbr[title]{text-decoration:underline dotted var(--text-deco); text-underline-offset:3px; cursor:help}
+@media (min-width:768px){
+  .timeline::before{left:calc(150px + 7px)}
+  .tl-item{display:grid; grid-template-columns:150px 1fr; padding-left:0}
+  .tl-item::before{left:calc(150px + 2px)}
+  .tl-year-col{padding-top:22px; color:var(--text-subtle)}
+  .tl-year-col .tl-year{font-size:.85rem}
+  .tl-card{margin-left:var(--s-7)}
+  .tl-card .tl-year{display:none}
+}
+@media (max-width:767px){ .tl-year-col{display:none} }
+
+
+.card{position:relative; border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); padding:var(--s-6) var(--s-5);
+  overflow:hidden; transition:border-color var(--dur-base), transform var(--dur-base) var(--ease-out)}
+.card::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity var(--dur-base);
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%), rgba(var(--accent-rgb),.10), transparent 60%)}
+.card:hover{border-color:var(--line-strong)}
+.card:hover::before{opacity:1}
+/* ---- Footer ---- */
+.site-footer{border-top:1px solid var(--line); padding-block:var(--s-6); color:var(--text-subtle); font-size:var(--fs-small)}
+.site-footer .wrap{display:flex; flex-wrap:wrap; gap:var(--s-3) var(--s-5); justify-content:space-between; align-items:center}
+.site-footer a{color:var(--text-muted); text-decoration:none}
+.site-footer a:hover{color:var(--accent)}
+
+/* ================= REVEAL ================= */
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0; transform:translateY(24px); transition:opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); transition-delay:var(--d,0ms)}
+  .js .reveal.is-in{opacity:1; transform:none}
+  .js .hero .reveal{transition-duration:1.1s}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important}
+}
+
+/* ================= SITE (bản chính thức) ================= */
+/* Hero: chữ + ảnh đại diện + liên hệ */
+.hero-grid{display:grid; gap:var(--s-6); align-items:end}
+.avatar{width:112px; aspect-ratio:1; border-radius:50%; overflow:hidden; background:#fff;
+  border:2px solid var(--accent); box-shadow:0 0 0 6px var(--accent-soft), 0 30px 80px -20px rgba(var(--accent-rgb),.35)}
+.avatar img{width:100%; height:100%; object-fit:cover; object-position:50% 20%}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:1fr auto; column-gap:var(--s-8)}
+  .avatar{width:clamp(220px, 24vw, 320px); margin-bottom:var(--s-2)}
+}
+@media (max-width:899px){ .avatar-wrap{order:-1} }
+.hero .role{font-family:var(--f-display); font-weight:500; font-size:clamp(1.1rem, 2.2vw, 1.5rem); color:var(--accent); letter-spacing:-.01em}
+
+/* Hàng biểu tượng liên hệ */
+.contact-row{display:flex; flex-wrap:wrap; gap:var(--s-3); margin-top:var(--s-6)}
+.icon-btn{position:relative; width:52px; height:52px; border-radius:50%; display:grid; place-items:center;
+  border:1px solid var(--line-strong); color:var(--text); background:rgba(0,0,0,.5); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  text-decoration:none; transition:transform var(--dur-base) var(--ease-out), background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast)}
+.icon-btn svg{width:22px; height:22px}
+.icon-btn:hover{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); transform:translateY(-3px)}
+.icon-btn[aria-disabled="true"]{opacity:.4; cursor:not-allowed}
+.icon-btn[aria-disabled="true"]:hover{background:rgba(0,0,0,.5); border-color:var(--line-strong); color:var(--text); transform:none}
+.icon-btn .tip{position:absolute; bottom:calc(100% + 10px); left:50%; transform:translate(-50%,4px); white-space:nowrap; pointer-events:none;
+  font-family:var(--f-mono); font-size:.7rem; letter-spacing:.06em; padding:4px 8px; border-radius:var(--r-sm);
+  background:var(--surface-2); color:var(--text); border:1px solid var(--line-strong); opacity:0; transition:opacity var(--dur-fast), transform var(--dur-fast)}
+.icon-btn:hover .tip,.icon-btn:focus-visible .tip{opacity:1; transform:translate(-50%,0)}
+.contact-row.small{margin-top:0; gap:var(--s-2)}
+.contact-row.small .icon-btn{width:40px; height:40px}
+.contact-row.small .icon-btn svg{width:18px; height:18px}
+
+/* Giới thiệu */
+.about-text{font-family:var(--f-display); font-weight:400; font-size:clamp(1.45rem, 3.4vw, 2.6rem); line-height:1.3; letter-spacing:-.02em; color:var(--text-muted); max-width:30ch}
+.about-text strong{color:var(--text); font-weight:600}
+.about-text .hl{color:var(--accent)}
+.facts{grid-template-columns:repeat(2,1fr)}
+@media (min-width:768px){ .facts{grid-template-columns:repeat(4,1fr)} .facts div{padding-right:var(--s-4)} }
+
+/* Dòng thời gian có logo */
+.tl-card{display:flex; align-items:center; gap:var(--s-5)}
+.tl-info{display:grid; gap:var(--s-2); min-width:0}
+.tl-logo{flex:none; width:60px; height:60px; border-radius:50%; background:#fff; display:grid; place-items:center; overflow:hidden; border:1px solid var(--line-strong)}
+.tl-logo img{width:86%; height:86%; object-fit:contain}
+.tl-logo.txt{background:var(--surface-2); color:var(--accent); font-family:var(--f-mono); font-weight:700; font-size:1rem; letter-spacing:.04em}
+@media (max-width:479px){ .tl-card{align-items:flex-start; gap:var(--s-4)} .tl-logo{width:48px; height:48px} }
+
+/* Dịch vụ */
+.svc-grid{display:grid; gap:var(--s-4)}
+@media (min-width:768px){ .svc-grid{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1100px){ .svc-grid{grid-template-columns:repeat(3,1fr)} }
+.svc{display:flex; flex-direction:column; gap:var(--s-3); padding:var(--s-6) var(--s-5)}
+.svc-top{display:flex; justify-content:space-between; align-items:center; color:var(--text-subtle)}
+.svc-ico{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent)}
+.svc-ico svg{width:22px; height:22px}
+.svc h3{font-size:var(--fs-h3); margin-top:var(--s-3)}
+.svc p{color:var(--text-muted); font-size:.98rem; flex:1}
+.svc .btn{align-self:flex-start; min-height:42px; padding:0 var(--s-4); font-size:.9rem; margin-top:var(--s-3)}
+.badge-soon{display:inline-flex; align-items:center; gap:var(--s-2); padding:3px 10px; border-radius:var(--r-pill); border:1px solid rgba(var(--accent-rgb),.5); color:var(--accent)}
+.badge-soon i{width:6px; height:6px; border-radius:50%; background:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+  .badge-soon i{animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.5)} 50%{box-shadow:0 0 0 6px rgba(var(--accent-rgb),0)}}
+}
+.svc-close{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-5); margin-top:var(--s-7);
+  padding:var(--s-6) var(--s-5); border-radius:var(--r-md); border:1px dashed rgba(var(--accent-rgb),.45); background:rgba(var(--accent-rgb),.05)}
+.svc-close p{font-family:var(--f-display); font-size:clamp(1.3rem, 3vw, 2rem); font-weight:500; letter-spacing:-.02em; max-width:40ch}
+.svc-close p span{color:var(--accent)}
+
+/* Sở thích: chỉ có hình */
+.hobby-row{display:grid; grid-template-columns:repeat(2,1fr); gap:var(--s-4)}
+@media (min-width:768px){ .hobby-row{grid-template-columns:repeat(4,1fr)} }
+.hobby-tile{aspect-ratio:1; display:grid; place-items:center; padding:16%; border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface);
+  transition:border-color var(--dur-base), transform var(--dur-base) var(--ease-out)}
+.hobby-tile img{width:100%; height:100%; object-fit:contain}
+.hobby-tile:hover{border-color:var(--accent); transform:translateY(-4px)}
+@media (prefers-reduced-motion:no-preference){
+  .hobby-tile img{transition:transform .6s var(--ease-out)}
+  .hobby-tile:hover img{transform:scale(1.08) rotate(-4deg)}
+}
+
+/* Footer */
+.site-footer .wrap{row-gap:var(--s-5)}
+
+.btn[aria-disabled="true"]{opacity:.55; cursor:not-allowed}
+.btn[aria-disabled="true"]:hover{transform:none}
+@media (max-width:479px){ .contact-row:not(.small){gap:var(--s-2)} .contact-row:not(.small) .icon-btn{width:46px; height:46px} .contact-row:not(.small) .icon-btn svg{width:20px; height:20px} }
+
+/* Dòng SĐT + email dưới hàng biểu tượng */
+.contact-line{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2) var(--s-4); margin-top:var(--s-4); text-transform:none; letter-spacing:.02em; font-size:.85rem}
+.contact-line a{display:inline-flex; align-items:center; gap:var(--s-2); color:var(--text); text-decoration:none; border-bottom:1px solid transparent; transition:color var(--dur-fast), border-color var(--dur-fast)}
+.contact-line a svg{width:15px; height:15px; color:var(--accent)}
+.contact-line a:hover{color:var(--accent); border-color:var(--accent)}
+.contact-line .sep{color:var(--text-deco)}
+@media (max-width:479px){ .contact-line .sep{display:none} .contact-line{flex-direction:column; align-items:flex-start} }
+
+/* Huy hiệu "Độc thân" trên ảnh đại diện */
+.avatar-box{position:relative; display:inline-block}
+.status-badge{position:absolute; left:50%; bottom:-14px; transform:translateX(-50%); white-space:nowrap;
+  display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 12px; border-radius:var(--r-pill);
+  background:var(--accent); color:var(--accent-ink); font-family:var(--f-display); font-weight:700; font-size:.95rem; letter-spacing:-.01em;
+  box-shadow:0 10px 30px -8px rgba(var(--accent-rgb),.7), 0 0 0 4px #000}
+.status-badge .k{font-family:var(--f-mono); font-weight:400; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; opacity:.7}
+.status-badge i{width:8px; height:8px; border-radius:50%; background:#000; position:relative}
+@media (prefers-reduced-motion:no-preference){
+  .status-badge i::after{content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid #000; animation:ping 1.8s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.5); opacity:.8} 100%{transform:scale(1.6); opacity:0}}
+}
+@media (max-width:899px){ .status-badge{left:calc(100% + 14px); bottom:50%; transform:translateY(50%)} .avatar-wrap{margin-bottom:var(--s-2)} }
+@media (min-width:900px){ .status-badge{font-size:1.05rem; padding:9px 18px 9px 14px} }
+
+
+/* Tên lớn: giữ một dòng */
+.hero h1{white-space:nowrap}
+@media (min-width:900px){ .hero h1{font-size:clamp(5rem, 9.2vw, 9.5rem)} }
+@media (max-width:479px){ .hero h1{font-size:clamp(3.6rem, 19vw, 5rem)} }
+
+/* Thẻ cá nhân cỡ thẻ ngân hàng (ISO 85.6 × 54 mm ≈ 1.586 : 1), lật được.
+   Mọi kích thước bên trong tính theo cqw = 1% bề rộng thẻ nên thẻ co giãn đều. */
+.id-wrap{width:100%; max-width:420px; perspective:1400px; container-type:inline-size}
+@media (min-width:900px){ .id-wrap{width:clamp(340px, 32vw, 420px)} }
+.id-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transform-style:preserve-3d; transition:transform .5s var(--ease-out)}
+.id-tilt.is-tilting{transition:transform .08s linear}
+.id-flip{display:grid; aspect-ratio:1.586; transform-style:preserve-3d; transition:transform .9s cubic-bezier(.3,1.35,.45,1); cursor:pointer}
+.id-wrap.is-flipped .id-flip{transform:rotateY(180deg)}
+.id-card{grid-area:1/1; position:relative; overflow:hidden; display:flex; flex-direction:column; gap:3cqw; padding:5cqw 5.5cqw;
+  border:1px solid rgba(var(--accent-rgb),.35); border-radius:4.5cqw;
+  background:radial-gradient(120% 90% at 100% 0%, rgba(var(--accent-rgb),.16), transparent 55%), linear-gradient(150deg, #141414 0%, #050505 100%);
+  box-shadow:0 30px 80px -30px rgba(var(--accent-rgb),.45);
+  -webkit-backface-visibility:hidden; backface-visibility:hidden}
+.id-card::after{content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(420px circle at var(--gx,30%) var(--gy,0%), rgba(255,255,255,.08), transparent 45%)}
+.id-back{transform:rotateY(180deg)}
+/* nút lật: nút tròn ở góc */
+.id-flip-btn{flex:none; display:grid; place-items:center; width:max(40px, 10cqw); height:max(40px, 10cqw); border-radius:50%; padding:0;
+  border:1px solid rgba(var(--accent-rgb),.45); background:rgba(var(--accent-rgb),.08); color:var(--accent); cursor:pointer;
+  transition:background var(--dur-fast), transform var(--dur-base) var(--ease-out)}
+.id-flip-btn:hover{background:rgba(var(--accent-rgb),.2); transform:rotate(-30deg)}
+.id-flip-btn svg{width:50%; height:50%}
+/* mặt trước: ô họ tên + năm sinh ở trên */
+.id-top{display:flex; align-items:center; gap:3cqw}
+.id-namebox{flex:1; min-width:0; display:flex; flex-direction:column; gap:.8cqw; padding:2.2cqw 3.2cqw; border-radius:2.6cqw;
+  border:1px solid var(--line-strong); background:rgba(255,255,255,.03)}
+.id-label{color:var(--text-subtle); font-size:2.5cqw; letter-spacing:.1em; text-transform:uppercase}
+.id-nameline{display:flex; align-items:baseline; gap:2cqw; font-family:var(--f-display); font-weight:500; font-size:5cqw; line-height:1.1; white-space:nowrap}
+.id-nameline b{font-weight:700; letter-spacing:-.02em}
+.id-nameline i{font-style:normal; color:var(--accent)}
+/* hàng ảnh — chip — QR */
+.id-row{flex:1; display:flex; align-items:center; justify-content:space-between; gap:3cqw; min-height:0}
+.id-card .avatar-box{position:relative}
+.id-card .avatar{width:27cqw; margin:0; border-width:2px; box-shadow:0 0 0 1.4cqw var(--accent-soft)}
+.id-card .status-badge{position:absolute; left:50%; right:auto; top:auto; bottom:-2.6cqw; transform:translateX(-50%); white-space:nowrap;
+  font-size:2.9cqw; padding:.9cqw 2.4cqw .9cqw 2cqw; gap:1.4cqw; box-shadow:0 6px 18px -6px rgba(var(--accent-rgb),.7), 0 0 0 1cqw #0b0b0b}
+.id-card .status-badge i{width:1.6cqw; height:1.6cqw}
+.id-qr{margin:0; display:flex; flex-direction:column; align-items:center; gap:1.2cqw}
+.id-qr .qr{width:27cqw; height:27cqw; padding:1.4cqw; background:#fff; border-radius:2.4cqw}
+.id-qr .qr svg{width:100%; height:100%; display:block}
+.id-qr figcaption{color:var(--text-subtle); font-size:2.3cqw; white-space:nowrap}
+/* mặt sau: dải từ + liên hệ */
+.id-back{padding:0; gap:0}
+.id-stripe{flex:none; height:12cqw; margin-top:6cqw; background:linear-gradient(180deg, #000, #111 50%, #000)}
+.id-back-main{flex:1; display:flex; align-items:center; justify-content:space-between; gap:4cqw; padding:3cqw 5.5cqw 4cqw; min-width:0}
+.id-back-name{font-family:var(--f-display); font-weight:700; font-size:7cqw; letter-spacing:-.04em; line-height:1; margin:0}
+.id-back-name span{color:var(--accent)}
+.id-back-role{color:var(--accent); font-family:var(--f-display); font-weight:500; font-size:3.2cqw; margin:1cqw 0 0}
+.id-back-list{display:grid; gap:1.8cqw; margin:0; padding:0; list-style:none; min-width:0}
+.id-back-list a{display:inline-flex; align-items:center; gap:1.8cqw; color:var(--text); text-decoration:none; font-size:3.3cqw; white-space:nowrap}
+.id-back-list a:hover{color:var(--accent)}
+.id-back-list svg{width:3.6cqw; height:3.6cqw; color:var(--accent); flex:none}
+.id-back .id-back-main{align-items:stretch; padding:4.5cqw 5.5cqw}
+.id-back-main > div:first-child{align-self:flex-start}
+.id-back-list{align-self:center}
+.id-back .id-flip-btn{position:absolute; left:5.5cqw; bottom:4.5cqw; width:max(36px, 8.5cqw); height:max(36px, 8.5cqw)}
+@media (max-width:479px){ .logo-name{display:none} }
+/* Thẻ đặt lên đầu phần mở trang: điện thoại nằm trên tên, máy tính căn theo mép trên */
+@media (max-width:899px){ .id-wrap{order:-1; margin:0 0 var(--s-2); justify-self:start} }
+@media (min-width:900px){ .id-wrap{align-self:start} }
+@media (prefers-reduced-motion:reduce){ .id-flip,.id-tilt{transition:none!important} }
+.id-wrap:not(.is-flipped) .id-back,.id-wrap.is-flipped .id-front{pointer-events:none}
+
+/* Chuyển ngôn ngữ VI / EN / RU */
+.nav-right{display:flex; align-items:center; gap:var(--s-2)}
+.lang-switch{display:inline-flex; padding:3px; border:1px solid var(--line-strong); border-radius:var(--r-pill); background:rgba(0,0,0,.5)}
+.lang-switch button{min-width:38px; min-height:36px; padding:0 8px; border:0; border-radius:var(--r-pill); background:none; color:var(--text-subtle);
+  font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; cursor:pointer; transition:background var(--dur-fast), color var(--dur-fast)}
+.lang-switch button:hover{color:var(--text)}
+.lang-switch button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
+html[lang="ru"] .tl-ru{display:none}
+
+/* ===== Chỉnh UI/UX (đợt soát 08/12/2026) ===== */
+/* Phần mở trang: căn giữa theo chiều dọc, bớt khoảng trống phía trên */
+@media (min-width:900px){ .hero{justify-content:center} .hero-inner{padding-bottom:var(--s-8)} }
+.hero h1{font-weight:800}
+/* SĐT + email: chữ thường dễ đọc, không dùng phông máy chữ */
+.contact-line{font-family:var(--f-body); font-size:.95rem; letter-spacing:0; font-weight:500}
+/* Giới thiệu: chữ bên trái, thông tin nhanh bên phải trên máy tính */
+@media (min-width:1024px){
+  #gioi-thieu .wrap{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); column-gap:var(--s-8); align-items:end}
+  #gioi-thieu .sec-head{grid-column:1/-1}
+  #gioi-thieu .facts{grid-template-columns:1fr 1fr; margin-top:0}
+}
+.facts dd{font-size:1.05rem}
+/* Dịch vụ: 5 thẻ xếp 3 + 2, không để ô trống */
+@media (min-width:768px) and (max-width:1099px){ .svc-grid .svc:last-child{grid-column:1/-1} }
+@media (min-width:1100px){
+  .svc-grid{grid-template-columns:repeat(6,1fr)}
+  .svc-grid .svc{grid-column:span 2}
+  .svc-grid .svc:nth-child(n+4){grid-column:span 3}
+}
+.svc p{font-size:1rem; line-height:1.6}
+.tl-card h3{font-weight:700}
+
+/* Sở thích: ô gọn, mô hình 3D thật (assets/js/hobbies3d.js) */
+.hobby-row{grid-template-columns:repeat(4,1fr)!important; gap:clamp(10px, 2vw, 20px); max-width:760px; margin:0; padding:0; list-style:none}
+.hobby-tile{position:relative; overflow:hidden; padding:18%;
+  background:radial-gradient(70% 60% at 50% 38%, rgba(255,255,255,.07), transparent 70%), linear-gradient(180deg, #121212, #070707)}
+.hobby-tile::after{content:""; position:absolute; left:22%; right:22%; bottom:11%; height:8%; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(0,0,0,.85), transparent); pointer-events:none}
+.hobby-tile .hobby-3d{position:absolute; inset:0; width:100%!important; height:100%!important; z-index:1; cursor:grab}
+.hobby-tile.is-3d img{visibility:hidden}
+.hobby-tile.is-3d:hover img{transform:none}
+
+/* Biểu tượng liên hệ mang màu thương hiệu */
+.icon-btn{--brand:#333; --glyph:#fff; background:var(--brand)!important; color:var(--glyph)!important; border-color:transparent!important;
+  -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 8px 24px -10px var(--brand)}
+.icon-btn:hover{transform:translateY(-3px) scale(1.05); filter:brightness(1.1); box-shadow:0 12px 30px -8px var(--brand)}
+.icon-btn.is-github{--brand:#ffffff; --glyph:#0d1117; box-shadow:0 8px 24px -12px rgba(255,255,255,.5)}
+.icon-btn.is-facebook{--brand:#1877F2}
+.icon-btn.is-zalo{--brand:#0068FF}
+.icon-btn.is-linkedin{--brand:#0A66C2}
+.icon-btn.is-instagram{--brand:#E1306C; background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)!important}
+.icon-btn.is-email{--brand:#EA4335}
+.icon-btn.is-facebook svg{width:26px; height:26px}
+.contact-row.small .icon-btn.is-facebook svg{width:21px; height:21px}
+
+/* Nút chính ở đầu trang: nhắn Zalo */
+.hero-cta{margin-top:var(--s-6); min-height:54px; padding:0 var(--s-6) 0 var(--s-5); font-size:1.02rem; font-weight:700;
+  box-shadow:0 14px 36px -12px rgba(var(--accent-rgb),.75); transition:transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base)}
+.hero-cta svg{width:22px; height:22px}
+.hero-cta .arr{transition:transform var(--dur-base) var(--ease-out)}
+.hero-cta:hover{transform:translateY(-2px); box-shadow:0 18px 44px -12px rgba(var(--accent-rgb),.9)}
+.hero-cta:hover .arr{transform:translateX(4px)}
+.hero-cta + .contact-row{margin-top:var(--s-5)}
+
+/* Sở thích: điện thoại xếp 2 × 2 cho hình to rõ */
+@media (max-width:599px){ .hobby-row{grid-template-columns:repeat(2,1fr)!important; max-width:420px} }
+/* Ảnh dự phòng vẫn đọc được bằng phần mềm đọc màn hình khi đang hiện 3D */
+.hobby-tile.is-3d img{visibility:visible!important; opacity:0}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span data-i18n="skip">Bỏ qua đến nội dung</span></a>
+
+<!-- Biểu tượng dùng chung -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 21.5v-7.7h2.6l.4-3h-3V8.9c0-.9.3-1.5 1.5-1.5h1.6V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6v7.7h3.1Z"/></symbol>
+  <symbol id="i-zalo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 2.5c5.8 0 10 3.9 10 8.7s-4.2 8.7-10 8.7c-1 0-2-.1-2.9-.3L4.5 21.5l1.1-3.9C3.4 16 2 13.7 2 11.2 2 6.4 6.2 2.5 12 2.5Z"/><path fill="currentColor" d="M7.2 8.6h4.3v1.1l-2.9 3.6h2.9v1.2H7v-1.1l2.9-3.6H7.2Zm5.3 0h1.3v5.9h-1.3Zm2.3 2.9a2 2 0 1 1 4 0 2 2 0 0 1-4 0Zm1.2 0a.8.8 0 1 0 1.6 0 .8.8 0 0 0-1.6 0Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/></g><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 5.1 5.1l1.4-2.3L19 13.5V17a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Hugo Lo">
+      <span class="logo-mark" aria-hidden="true">HL</span>
+      <span class="logo-name">Hugo Lo</span>
+    </a>
+    <nav data-i18n-attr="aria-label:aria.nav" aria-label="Điều hướng chính">
+      <ul class="nav-links">
+        <li><a href="#gioi-thieu" data-i18n="nav.about">Giới thiệu</a></li>
+        <li><a href="#hanh-trinh" data-i18n="nav.edu">Hành trình</a></li>
+        <li><a href="#dich-vu" data-i18n="nav.svc">Dịch vụ</a></li>
+        <li><a href="#so-thich" data-i18n="nav.hobby">Sở thích</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:aria.lang" aria-label="Ngôn ngữ">
+        <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-i18n-attr="aria-label:aria.nav" aria-label="Điều hướng chính">
+  <nav data-i18n-attr="aria-label:aria.nav" aria-label="Điều hướng chính">
+    <ol>
+      <li><a href="#gioi-thieu" data-i18n="nav.about">Giới thiệu</a></li>
+      <li><a href="#hanh-trinh" data-i18n="nav.edu">Hành trình</a></li>
+      <li><a href="#dich-vu" data-i18n="nav.svc">Dịch vụ</a></li>
+      <li><a href="#so-thich" data-i18n="nav.hobby">Sở thích</a></li>
+    </ol>
+  </nav>
+  <p class="mono" data-i18n="route">Lai Châu → Hà Nội → Moscow</p>
+</div>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow mono reveal"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.place">Lai Châu, Việt Nam</span></p>
+          <h1 id="hero-title" class="reveal" style="--d:80ms">Hugo Lo<span class="accent">.</span></h1>
+          <div class="hero-sub reveal" style="--d:160ms">
+            <p class="vn-name">Lò Văn Hùng</p>
+            <p class="role" data-i18n="role">Creative Freelancer</p>
+          </div>
+          <p class="tagline reveal" style="--d:240ms" data-i18n="hero.tagline">Web · Thiết kế · Visa · Xe liên tỉnh · Nông sản — <strong>việc gì cần, cứ nhắn mình.</strong></p>
+          <div class="contact-block reveal" style="--d:320ms">
+            <a class="btn btn-primary hero-cta" data-link="zalo"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-zalo"/></svg><span data-i18n="cta.zalo">Nhắn Zalo cho mình</span><span class="arr" aria-hidden="true">→</span></a>
+            <div class="contact-row" data-contacts></div>
+            <p class="contact-line mono">
+              <a href="tel:+84352370547"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg>0352 370 547</a>
+              <span class="sep" aria-hidden="true">·</span>
+              <a href="mailto:hunglo6720@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-email"/></svg>hunglo6720@gmail.com</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Thẻ cá nhân cỡ thẻ ngân hàng, lật được -->
+        <div class="id-wrap reveal" style="--d:120ms">
+          <div class="id-tilt">
+            <div class="id-flip">
+              <article class="id-card id-front" data-i18n-attr="aria-label:card.front" aria-label="Thẻ cá nhân — mặt trước">
+                <div class="id-top">
+                  <div class="id-namebox">
+                    <span class="id-label mono" data-i18n="card.label">Họ tên · Năm sinh</span>
+                    <span class="id-nameline"><b>Lò Văn Hùng</b><i aria-hidden="true">·</i>2000</span>
+                  </div>
+                  <button class="id-flip-btn" type="button" data-i18n-attr="aria-label:card.flip;title:card.flip" aria-label="Lật thẻ" title="Lật thẻ"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg></button>
+                </div>
+                <div class="id-row">
+                  <div class="avatar-box">
+                    <div class="avatar"><img src="assets/avatar/github-avatar.png" alt="Lò Văn Hùng (Hugo Lo)" width="460" height="460"></div>
+                    <p class="status-badge"><i aria-hidden="true"></i><span data-i18n="card.status">Độc thân</span></p>
+                  </div>
+                  <figure class="id-qr">
+                    <div class="qr" data-qr></div>
+                    <figcaption class="mono" data-i18n="card.scan">Quét để mở trang</figcaption>
+                  </figure>
+                </div>
+              </article>
+              <article class="id-card id-back" data-i18n-attr="aria-label:card.back" aria-label="Thẻ cá nhân — mặt sau">
+                <span class="id-stripe" aria-hidden="true"></span>
+                <div class="id-back-main">
+                  <div>
+                    <p class="id-back-name">Hugo Lo<span>.</span></p>
+                    <p class="id-back-role" data-i18n="role">Creative Freelancer</p>
+                  </div>
+                  <ul class="id-back-list">
+                    <li><a href="tel:+84352370547"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg>0352 370 547</a></li>
+                    <li><a href="mailto:hunglo6720@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-email"/></svg>hunglo6720@gmail.com</a></li>
+                  </ul>
+                </div>
+                <button class="id-flip-btn" type="button" data-i18n-attr="aria-label:card.flipback;title:card.flipback" aria-label="Lật lại" title="Lật lại"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5"/></svg></button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GIỚI THIỆU ============ -->
+  <section class="section" id="gioi-thieu" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono reveal"><span class="n">01</span>/ <span data-i18n="nav.about">Giới thiệu</span></p>
+        <h2 id="about-title" class="sr-only" data-i18n="nav.about">Giới thiệu</h2>
+      </div>
+      <p class="about-text reveal" data-i18n="about.text">Xin chào, mình là <strong>Lò Văn Hùng (Hugo Lo)</strong>, sinh năm 2000, quê <strong>Lai Châu</strong>.
+        Mình học Tin học Ứng dụng tại <strong>Đại học Công nghệ Nga MIREA</strong>.</p>
+      <dl class="facts reveal">
+        <div><dt class="mono" data-i18n="fact.born">Năm sinh</dt><dd>2000</dd></div>
+        <div><dt class="mono" data-i18n="fact.home">Quê quán</dt><dd data-i18n="place.laichau">Lai Châu</dd></div>
+        <div><dt class="mono" data-i18n="fact.study">Học tại</dt><dd data-i18n="fact.studyval">Moscow, Nga</dd></div>
+        <div><dt class="mono" data-i18n="fact.work">Công việc</dt><dd data-i18n="fact.workval">Làm tự do</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ HÀNH TRÌNH HỌC TẬP ============ -->
+  <section class="section" id="hanh-trinh" aria-labelledby="edu-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono reveal"><span class="n">02</span>/ <span data-i18n="edu.label">Hành trình học tập</span></p>
+        <h2 id="edu-title" class="sr-only" data-i18n="edu.label">Hành trình học tập</h2>
+      </div>
+      <ol class="timeline">
+        <li class="tl-item reveal">
+          <div class="tl-year-col"><span class="tl-year mono">2006–2011</span></div>
+          <div class="tl-card">
+            <span class="tl-logo txt" aria-hidden="true">PH</span>
+            <div class="tl-info">
+              <span class="tl-year mono">2006–2011</span>
+              <h3 data-i18n="s1.name">Trường Tiểu học Phiêng Hào</h3>
+              <div class="tl-tags"><span class="tag place" data-i18n="place.laichau">Lai Châu</span><span class="tag" data-i18n="lvl.primary">Tiểu học</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-year-col"><span class="tl-year mono">2011–2015</span></div>
+          <div class="tl-card">
+            <span class="tl-logo txt" aria-hidden="true">TU</span>
+            <div class="tl-info">
+              <span class="tl-year mono">2011–2015</span>
+              <h3 data-i18n="s2.name">Trường <abbr title="Phổ thông Dân tộc Nội trú">PTDTNT</abbr> Tân Uyên</h3>
+              <div class="tl-tags"><span class="tag place" data-i18n="place.laichau">Lai Châu</span><span class="tag" data-i18n="lvl.lower">Trung học cơ sở</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-year-col"><span class="tl-year mono">2015–2018</span></div>
+          <div class="tl-card">
+            <span class="tl-logo"><img src="assets/logos/vnuf.jpg" data-i18n-attr="alt:s3.logo" alt="Logo Trường Đại học Lâm nghiệp" width="300" height="301" loading="lazy"></span>
+            <div class="tl-info">
+              <span class="tl-year mono">2015–2018</span>
+              <h3 data-i18n="s3.name">Trường THPT Lâm Nghiệp</h3>
+              <div class="tl-tags"><span class="tag place" data-i18n="place.hanoi">Hà Nội</span><span class="tag" data-i18n="lvl.high">Trung học phổ thông</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-year-col"><span class="tl-year mono">2018–2019</span></div>
+          <div class="tl-card">
+            <span class="tl-logo"><img src="assets/logos/haui.png" data-i18n-attr="alt:s4.logo" alt="Logo Trường Đại học Công nghiệp Hà Nội" width="1000" height="1000" loading="lazy"></span>
+            <div class="tl-info">
+              <span class="tl-year mono">2018–2019</span>
+              <h3 data-i18n="s4.name">Trường Đại học Công nghiệp Hà Nội (HaUI)</h3>
+              <div class="tl-tags"><span class="tag place" data-i18n="place.hanam">Hà Nam</span><span class="tag" data-i18n="s4.major">Công nghệ thông tin</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-year-col"><span class="tl-year mono">2019–2020</span></div>
+          <div class="tl-card">
+            <span class="tl-logo"><img src="assets/logos/gubkin.png" data-i18n-attr="alt:s5.logo" alt="Logo Đại học Dầu khí Gubkin" width="600" height="600" loading="lazy"></span>
+            <div class="tl-info">
+              <span class="tl-year mono">2019–2020</span>
+              <h3 data-i18n="s5.name">Đại học Dầu khí Quốc gia Nga mang tên I.M. Gubkin</h3>
+              <p class="tl-ru" data-i18n="s5.alt" lang="ru">Российский государственный университет нефти и газа имени И. М. Губкина</p>
+              <div class="tl-tags"><span class="tag place" data-i18n="place.moscow">Moscow</span><span class="tag" data-i18n="s5.major">Học tiếng Nga</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-year-col"><span class="tl-year mono">2020–2024</span></div>
+          <div class="tl-card">
+            <span class="tl-logo"><img src="assets/logos/mirea.svg" data-i18n-attr="alt:s6.logo" alt="Huy hiệu Đại học Công nghệ Nga MIREA" width="301" height="332" loading="lazy"></span>
+            <div class="tl-info">
+              <span class="tl-year mono">2020–2024</span>
+              <h3 data-i18n="s6.name">Đại học Công nghệ Nga MIREA (RTU MIREA)</h3>
+              <p class="tl-ru" data-i18n="s6.alt" lang="ru">МИРЭА – Российский технологический университет</p>
+              <div class="tl-tags"><span class="tag place" data-i18n="place.moscow">Moscow</span><span class="tag" data-i18n="s6.major">Tin học Ứng dụng</span></div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ DỊCH VỤ ============ -->
+  <section class="section" id="dich-vu" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono reveal"><span class="n">03</span>/ <span data-i18n="nav.svc">Dịch vụ</span></p>
+        <h2 id="svc-title" class="sec-title reveal" data-i18n="svc.title">Mình có thể<br><em>giúp</em> gì?</h2>
+      </div>
+      <div class="svc-grid">
+        <article class="card svc reveal">
+          <div class="svc-top"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19M9 13l-2 2 2 2M15 13l2 2-2 2"/></svg></span><span class="mono">01</span></div>
+          <h3 data-i18n="svc1.h">Website</h3>
+          <p data-i18n="svc1.p">Thiết kế và lập trình website, landing page cho cá nhân, cửa hàng, doanh nghiệp nhỏ — đẹp, nhanh, chạy tốt trên điện thoại.</p>
+        </article>
+        <article class="card svc reveal" style="--d:60ms">
+          <div class="svc-top"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.5-1.5-1.6-1.5-3 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7" r="1.2" fill="currentColor"/></svg></span><span class="mono">02</span></div>
+          <h3 data-i18n="svc2.h">Thiết kế</h3>
+          <p data-i18n="svc2.p">Logo, poster, ảnh quảng cáo, ấn phẩm mạng xã hội — hiện đại và có cá tính.</p>
+        </article>
+        <article class="card svc reveal" style="--d:120ms">
+          <div class="svc-top"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M8.5 17h7"/></svg></span><span class="mono">03</span></div>
+          <h3 data-i18n="svc3.h">Visa Nga · Trung Quốc</h3>
+          <p data-i18n="svc3.p">Hỗ trợ hồ sơ mọi loại visa — du lịch, du học, lao động, thăm thân. Giấy tờ, thủ tục rõ ràng, tiết kiệm thời gian cho bạn.</p>
+        </article>
+        <article class="card svc reveal">
+          <div class="svc-top"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M5.5 16.5 9 10h5l2.5 6.5M9 10 8 7H6m8 3 1.5-3H18"/></svg></span><span class="mono">04</span></div>
+          <h3 data-i18n="svc4.h">Xe ôm liên tỉnh</h3>
+          <p data-i18n="svc4.p">Đưa đón liên tỉnh an toàn, đúng giờ. Đặt xe nhanh — nhắn Zalo là có.</p>
+        </article>
+        <article class="card svc reveal" style="--d:60ms">
+          <div class="svc-top"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10M12 10c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5ZM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5ZM5 21h14"/></svg></span><span class="badge-soon mono"><i aria-hidden="true"></i><span data-i18n="svc5.soon">Sắp mở bán</span></span></div>
+          <h3 data-i18n="svc5.h">Nông sản Lai Châu</h3>
+          <p data-i18n="svc5.p">Nông sản sạch từ quê nhà Lai Châu, do chính tay mình trồng. Nhắn mình để được báo sớm nhất khi mở bán.</p>
+        </article>
+      </div>
+      <div class="svc-close reveal">
+        <p data-i18n="svc.close">Từ code đến chở khách — <span>việc gì cần, cứ nhắn mình.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SỞ THÍCH ============ -->
+  <section class="section" id="so-thich" aria-labelledby="hobby-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono reveal"><span class="n">04</span>/ <span data-i18n="nav.hobby">Sở thích</span></p>
+        <h2 id="hobby-title" class="sr-only" data-i18n="nav.hobby">Sở thích</h2>
+      </div>
+      <ul class="hobby-row">
+        <li class="hobby-tile reveal" data-hobby="football"><img src="assets/hobbies/football.svg" data-i18n-attr="alt:hob.football" alt="Bóng đá" width="128" height="128" loading="lazy"></li>
+        <li class="hobby-tile reveal" style="--d:60ms" data-hobby="billiards"><img src="assets/hobbies/billiards.svg" data-i18n-attr="alt:hob.billiards" alt="Bi-a" width="128" height="128" loading="lazy"></li>
+        <li class="hobby-tile reveal" style="--d:120ms" data-hobby="tft"><img src="assets/hobbies/tft.svg" alt="Teamfight Tactics (TFT)" width="128" height="128" loading="lazy"></li>
+        <li class="hobby-tile reveal" style="--d:180ms" data-hobby="lol"><img src="assets/hobbies/lol.svg" data-i18n-attr="alt:hob.lol" alt="Liên Minh Huyền Thoại (LoL)" width="128" height="128" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Hugo Lo · Lò Văn Hùng</p>
+    <div class="contact-row small" data-contacts></div>
+    <a href="#top" data-i18n="footer.top">Về đầu trang ↑</a>
+  </div>
+</footer>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="assets/js/hobbies3d.js"></script>
+
+<script>
+(() => {
+  'use strict';
+  /* =========================================================
+     NGÔN NGỮ — Tiếng Việt (mặc định, lấy từ chính trang),
+     English, Русский. Sửa bản dịch ở đây.
+     ========================================================= */
+  const I18N = {
+    vi: {
+      'doc.title': 'Hugo Lo — Lò Văn Hùng · Creative Freelancer',
+      'doc.desc': 'Hugo Lo (Lò Văn Hùng) — người làm tự do đến từ Lai Châu: làm website, thiết kế, hỗ trợ visa Nga · Trung Quốc, xe ôm liên tỉnh và nông sản. Liên hệ qua Zalo.',
+      'menu.open': 'Menu', 'menu.close': 'Đóng',
+      'c.soon': 'sắp có', 'c.soonLong': 'sắp cập nhật', 'qr.label': 'Mã QR mở trang'
+    },
+    en: {
+      'doc.title': 'Hugo Lo — Lo Van Hung · Creative Freelancer',
+      'doc.desc': 'Hugo Lo (Lò Văn Hùng) — a freelancer from Lai Chau, Vietnam: websites, design, Russia · China visa support, intercity rides and farm produce. Message me on Zalo.',
+      'menu.open': 'Menu', 'menu.close': 'Close',
+      'c.soon': 'soon', 'c.soonLong': 'coming soon', 'qr.label': 'QR code to open',
+      'skip': 'Skip to content',
+      'aria.nav': 'Main navigation', 'aria.lang': 'Language',
+      'nav.about': 'About', 'nav.edu': 'Journey', 'nav.svc': 'Services', 'nav.hobby': 'Hobbies',
+      'route': 'Lai Chau → Hanoi → Moscow',
+      'hero.place': 'Lai Chau, Vietnam', 'cta.zalo': 'Message me on Zalo',
+      'role': 'Creative Freelancer',
+      'hero.tagline': 'Web · Design · Visas · Intercity rides · Farm produce — <strong>whatever you need, just message me.</strong>',
+      'card.front': 'Personal card — front', 'card.back': 'Personal card — back',
+      'card.label': 'Name · Born', 'card.flip': 'Flip card', 'card.flipback': 'Flip back',
+      'card.status': 'Single', 'card.scan': 'Scan to open this page',
+      'about.text': 'Hi, I’m <strong>Lò Văn Hùng (Hugo Lo)</strong>, born in 2000 in <strong>Lai Chau</strong>, Vietnam. I studied Applied Informatics at <strong>MIREA – Russian Technological University</strong>.',
+      'fact.born': 'Born', 'fact.home': 'Hometown', 'fact.study': 'Studied in', 'fact.studyval': 'Moscow, Russia',
+      'fact.work': 'Work', 'fact.workval': 'Freelance',
+      'place.laichau': 'Lai Chau', 'place.hanoi': 'Hanoi', 'place.hanam': 'Ha Nam', 'place.moscow': 'Moscow',
+      'edu.label': 'Education journey',
+      's1.name': 'Phieng Hao Primary School', 'lvl.primary': 'Primary school',
+      's2.name': 'Tan Uyen Ethnic Boarding School', 'lvl.lower': 'Lower secondary',
+      's3.name': 'Lam Nghiep High School', 's3.logo': 'Vietnam National University of Forestry logo', 'lvl.high': 'High school',
+      's4.name': 'Hanoi University of Industry (HaUI)', 's4.logo': 'Hanoi University of Industry logo', 's4.major': 'Information Technology',
+      's5.name': 'Gubkin Russian State University of Oil and Gas', 's5.logo': 'Gubkin University logo', 's5.major': 'Russian language',
+      's6.name': 'MIREA – Russian Technological University (RTU MIREA)', 's6.logo': 'RTU MIREA emblem', 's6.major': 'Applied Informatics',
+      'svc.title': 'How can I<br><em>help</em>?',
+      'svc1.h': 'Websites', 'svc1.p': 'Website and landing page design and development for individuals, shops and small businesses — good-looking, fast and great on phones.',
+      'svc2.h': 'Design', 'svc2.p': 'Logos, posters, ad images and social media graphics — modern and full of character.',
+      'svc3.h': 'Russia · China visas', 'svc3.p': 'Help with every kind of visa application — tourist, study, work, family visit. Clear paperwork and procedures that save you time.',
+      'svc4.h': 'Intercity motorbike rides', 'svc4.p': 'Safe, on-time intercity rides. Booking is quick — just message me on Zalo.',
+      'svc5.soon': 'Coming soon', 'svc5.h': 'Lai Chau farm produce', 'svc5.p': 'Clean produce from my home province of Lai Chau, grown with my own hands. Message me to hear first when sales open.',
+      'svc.close': 'From code to carrying passengers — <span>whatever you need, just message me.</span>',
+      'hob.football': 'Football', 'hob.billiards': 'Billiards', 'hob.lol': 'League of Legends (LoL)',
+      'footer.top': 'Back to top ↑'
+    },
+    ru: {
+      'doc.title': 'Hugo Lo — Ло Ван Хунг · Креативный фрилансер',
+      'doc.desc': 'Hugo Lo (Ло Ван Хунг) — фрилансер из провинции Лайтяу, Вьетнам: сайты, дизайн, помощь с визами в Россию и Китай, междугородние поездки и фермерские продукты. Пишите в Zalo.',
+      'menu.open': 'Меню', 'menu.close': 'Закрыть',
+      'c.soon': 'скоро', 'c.soonLong': 'скоро', 'qr.label': 'QR-код для открытия',
+      'skip': 'Перейти к содержанию',
+      'aria.nav': 'Основная навигация', 'aria.lang': 'Язык',
+      'nav.about': 'Обо мне', 'nav.edu': 'Путь', 'nav.svc': 'Услуги', 'nav.hobby': 'Увлечения',
+      'route': 'Лайтяу → Ханой → Москва',
+      'hero.place': 'Лайтяу, Вьетнам', 'cta.zalo': 'Написать в Zalo',
+      'role': 'Креативный фрилансер',
+      'hero.tagline': 'Сайты · Дизайн · Визы · Междугородние поездки · Фермерские продукты — <strong>что бы ни понадобилось, просто напишите.</strong>',
+      'card.front': 'Личная карточка — лицевая сторона', 'card.back': 'Личная карточка — обратная сторона',
+      'card.label': 'Имя · Год рождения', 'card.flip': 'Перевернуть карточку', 'card.flipback': 'Перевернуть обратно',
+      'card.status': 'Холост', 'card.scan': 'Сканируйте, чтобы открыть',
+      'about.text': 'Привет! Меня зовут <strong>Ло Ван Хунг (Hugo Lo)</strong>, я родился в 2000 году в провинции <strong>Лайтяу</strong>, Вьетнам. Я изучал прикладную информатику в <strong>РТУ МИРЭА</strong>.',
+      'fact.born': 'Год рождения', 'fact.home': 'Родом из', 'fact.study': 'Учился в', 'fact.studyval': 'Москва, Россия',
+      'fact.work': 'Работа', 'fact.workval': 'Фриланс',
+      'place.laichau': 'Лайтяу', 'place.hanoi': 'Ханой', 'place.hanam': 'Ханам', 'place.moscow': 'Москва',
+      'edu.label': 'Путь в учёбе',
+      's1.name': 'Начальная школа Фиенгхао', 'lvl.primary': 'Начальная школа',
+      's2.name': 'Школа-интернат для народностей Таньуен', 'lvl.lower': 'Средняя школа',
+      's3.name': 'Старшая школа Ламнгиеп', 's3.logo': 'Логотип Вьетнамского национального лесотехнического университета', 'lvl.high': 'Старшая школа',
+      's4.name': 'Ханойский индустриальный университет (HaUI)', 's4.logo': 'Логотип Ханойского индустриального университета', 's4.major': 'Информационные технологии',
+      's5.name': 'РГУ нефти и газа (НИУ) имени И. М. Губкина', 's5.logo': 'Логотип Губкинского университета', 's5.major': 'Русский язык',
+      's6.name': 'МИРЭА – Российский технологический университет (РТУ МИРЭА)', 's6.logo': 'Эмблема РТУ МИРЭА', 's6.major': 'Прикладная информатика',
+      'svc.title': 'Чем я могу<br><em>помочь</em>?',
+      'svc1.h': 'Сайты', 'svc1.p': 'Дизайн и разработка сайтов и лендингов для частных лиц, магазинов и малого бизнеса — красиво, быстро и удобно на телефоне.',
+      'svc2.h': 'Дизайн', 'svc2.p': 'Логотипы, постеры, рекламные изображения и графика для соцсетей — современно и с характером.',
+      'svc3.h': 'Визы в Россию · Китай', 'svc3.p': 'Помощь с документами на любые визы — туристическую, учебную, рабочую, гостевую. Понятные бумаги и процедуры, экономия вашего времени.',
+      'svc4.h': 'Междугородние поездки на мотобайке', 'svc4.p': 'Безопасные поездки между провинциями точно в срок. Заказать просто — напишите в Zalo.',
+      'svc5.soon': 'Скоро в продаже', 'svc5.h': 'Продукты из Лайтяу', 'svc5.p': 'Чистые фермерские продукты из моей родной провинции Лайтяу, выращенные своими руками. Напишите — сообщу первым, когда начнутся продажи.',
+      'svc.close': 'От кода до перевозки пассажиров — <span>что бы ни понадобилось, просто напишите.</span>',
+      'hob.football': 'Футбол', 'hob.billiards': 'Бильярд', 'hob.lol': 'League of Legends (LoL)',
+      'footer.top': 'Наверх ↑'
+    }
+  };
+  const LANGS = ['vi', 'en', 'ru'];
+  let LANG = 'vi';
+  const tr = (k) => (I18N[LANG] && I18N[LANG][k] != null ? I18N[LANG][k] : I18N.vi[k] != null ? I18N.vi[k] : k);
+  const langHooks = [];
+  // Lưu nội dung tiếng Việt gốc của trang để quay lại khi chọn VI
+  const viText = new Map(), viAttr = new Map();
+  const attrPairs = (el) => el.dataset.i18nAttr.split(';').map((s) => s.split(':'));
+  document.querySelectorAll('[data-i18n]').forEach((el) => viText.set(el, el.innerHTML));
+  document.querySelectorAll('[data-i18n-attr]').forEach((el) => viAttr.set(el, attrPairs(el).map(([a]) => [a, el.getAttribute(a)])));
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const applyLang = (lang) => {
+    LANG = LANGS.includes(lang) ? lang : 'vi';
+    document.documentElement.lang = LANG;
+    viText.forEach((vi, el) => { el.innerHTML = LANG === 'vi' ? vi : (I18N[LANG][el.dataset.i18n] ?? vi); });
+    viAttr.forEach((vis, el) => {
+      attrPairs(el).forEach(([a, k], i) => el.setAttribute(a, LANG === 'vi' ? vis[i][1] : (I18N[LANG][k] ?? vis[i][1])));
+    });
+    document.title = tr('doc.title');
+    if (metaDesc) metaDesc.content = tr('doc.desc');
+    document.querySelectorAll('.lang-switch [data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+    langHooks.forEach((fn) => fn());
+  };
+  const pickLang = () => {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(q)) return q;
+    try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+    const nav = (navigator.languages || [navigator.language || 'vi']).map((l) => String(l).slice(0, 2).toLowerCase());
+    for (const l of nav) { if (l === 'vi' || l === 'ru') return l; if (l === 'en') return 'en'; }
+    return 'en';
+  };
+  document.querySelectorAll('.lang-switch [data-lang]').forEach((b) => b.addEventListener('click', () => {
+    try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+    applyLang(b.dataset.lang);
+  }));
+
+  /* =========================================================
+     LIÊN HỆ — chỉ cần sửa ở đây. Để trống ('') = chưa có,
+     biểu tượng vẫn hiện nhưng mờ và ghi "Sắp cập nhật".
+     ========================================================= */
+  const CONTACT = {
+    github:    'https://github.com/hunglo67',
+    facebook:  'https://www.facebook.com/hung6720',
+    zalo:      '0352370547',
+    linkedin:  'https://www.linkedin.com/in/hung-lo-49a5bb31b/',
+    instagram: 'https://www.instagram.com/hugolo67/',
+    email:     'hunglo6720@gmail.com'
+  };
+  const LABELS = { github: 'GitHub', facebook: 'Facebook', zalo: 'Zalo', linkedin: 'LinkedIn', instagram: 'Instagram', email: 'Email' };
+  const hrefFor = (k, v) => {
+    if (!v) return '';
+    if (k === 'zalo') return 'https://zalo.me/' + v.replace(/\D/g, '');
+    if (k === 'email') return 'mailto:' + v;
+    return v;
+  };
+  const wire = (a, k) => {
+    const href = hrefFor(k, CONTACT[k]);
+    if (href) {
+      a.href = href;
+      if (k !== 'email') { a.target = '_blank'; a.rel = 'noopener'; }
+      a.removeAttribute('aria-disabled');
+    } else {
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+      a.setAttribute('role', 'link');
+      a.tabIndex = 0;
+      a.title = LABELS[k] + ' — ' + tr('c.soonLong');
+    }
+  };
+  const contactLinks = [];
+  document.querySelectorAll('[data-contacts]').forEach((row) => {
+    Object.keys(LABELS).forEach((k) => {
+      const a = document.createElement('a');
+      a.className = 'icon-btn is-' + k;
+      wire(a, k);
+      row.appendChild(a);
+      contactLinks.push([a, k]);
+    });
+  });
+  // Nhãn biểu tượng đổi theo ngôn ngữ
+  const labelContacts = () => contactLinks.forEach(([a, k]) => {
+    const has = !!CONTACT[k];
+    a.setAttribute('aria-label', LABELS[k] + (has ? '' : ' (' + tr('c.soonLong') + ')'));
+    a.innerHTML = '<svg aria-hidden="true"><use href="#i-' + k + '"/></svg><span class="tip" aria-hidden="true">' + LABELS[k] + (has ? '' : ' · ' + tr('c.soon')) + '</span>';
+    if (!has) a.title = LABELS[k] + ' — ' + tr('c.soonLong');
+  });
+  langHooks.push(labelContacts);
+  document.querySelectorAll('[data-link]').forEach((a) => wire(a, a.dataset.link));
+
+  /* ---------- Mã QR (tự viết, không thư viện): byte mode, mức sửa lỗi M, phiên bản 1–20 ---------- */
+  const QR = (() => {
+    const ECC_M = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26];
+    const BLK_M = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16];
+    const FORMAT_M = 0; // L=1, M=0, Q=3, H=2
+    const rawModules = (v) => {
+      let r = (16 * v + 128) * v + 64;
+      if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
+      return r;
+    };
+    const dataCodewords = (v) => Math.floor(rawModules(v) / 8) - ECC_M[v] * BLK_M[v];
+    const gfMul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 0xFF; };
+    const rsDivisor = (deg) => {
+      const r = new Array(deg - 1).fill(0); r.push(1); let root = 1;
+      for (let i = 0; i < deg; i++) { for (let j = 0; j < r.length; j++) { r[j] = gfMul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = gfMul(root, 2); }
+      return r;
+    };
+    const rsRemainder = (data, div) => {
+      const r = div.map(() => 0);
+      for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= gfMul(c, f); }); }
+      return r;
+    };
+    const bit = (x, i) => ((x >>> i) & 1) !== 0;
+
+    function encode(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      let ver = 1;
+      for (; ver <= 20; ver++) {
+        const cc = ver < 10 ? 8 : 16;
+        if (4 + cc + bytes.length * 8 <= dataCodewords(ver) * 8) break;
+      }
+      if (ver > 20) throw new Error('QR: nội dung quá dài');
+      const cap = dataCodewords(ver) * 8, bb = [];
+      const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bb.push((val >>> i) & 1); };
+      push(4, 4); push(bytes.length, ver < 10 ? 8 : 16); bytes.forEach((b) => push(b, 8));
+      push(0, Math.min(4, cap - bb.length)); push(0, (8 - bb.length % 8) % 8);
+      for (let p = 0xEC; bb.length < cap; p ^= 0xEC ^ 0x11) push(p, 8);
+      const data = []; for (let i = 0; i < bb.length; i += 8) data.push(parseInt(bb.slice(i, i + 8).join(''), 2));
+
+      // Thêm mã sửa lỗi và đan xen các khối
+      const nb = BLK_M[ver], el = ECC_M[ver], raw = Math.floor(rawModules(ver) / 8);
+      const nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = rsDivisor(el), blocks = [];
+      for (let i = 0, k = 0; i < nb; i++) {
+        const d = data.slice(k, k + shortLen - el + (i < nShort ? 0 : 1)); k += d.length;
+        const ecc = rsRemainder(d, div); if (i < nShort) d.push(0); blocks.push(d.concat(ecc));
+      }
+      const all = [];
+      for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - el || j >= nShort) all.push(b[i]); });
+
+      const size = ver * 4 + 17;
+      const M = Array.from({ length: size }, () => new Array(size).fill(false));
+      const F = Array.from({ length: size }, () => new Array(size).fill(false));
+      const setF = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+      for (let i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+      const finder = (x, y) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const d = Math.max(Math.abs(dx), Math.abs(dy)), xx = x + dx, yy = y + dy;
+        if (xx >= 0 && xx < size && yy >= 0 && yy < size) setF(xx, yy, d !== 2 && d !== 4); } };
+      finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+      const al = [];
+      if (ver > 1) { const n = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (n * 2 - 2)) * 2; al.push(6); for (let p = size - 7; al.length < n; p -= step) al.splice(1, 0, p); }
+      al.forEach((ay, i) => al.forEach((ax, j) => {
+        if ((i === 0 && j === 0) || (i === 0 && j === al.length - 1) || (i === al.length - 1 && j === 0)) return;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }));
+      const formatBits = (mask) => {
+        const d = (FORMAT_M << 3) | mask; let r = d;
+        for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+        const b = ((d << 10) | r) ^ 0x5412;
+        for (let i = 0; i <= 5; i++) setF(8, i, bit(b, i));
+        setF(8, 7, bit(b, 6)); setF(8, 8, bit(b, 7)); setF(7, 8, bit(b, 8));
+        for (let i = 9; i < 15; i++) setF(14 - i, 8, bit(b, i));
+        for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, bit(b, i));
+        for (let i = 8; i < 15; i++) setF(8, size - 15 + i, bit(b, i));
+        setF(8, size - 8, true);
+      };
+      formatBits(0);
+      if (ver >= 7) {
+        let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+        const b = (ver << 12) | r;
+        for (let i = 0; i < 18; i++) { const a = size - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, bit(b, i)); setF(c, a, bit(b, i)); }
+      }
+      // Đặt dữ liệu theo đường zigzag
+      let n = 0;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++) {
+          const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - v : v;
+          if (!F[y][x] && n < all.length * 8) { M[y][x] = bit(all[n >>> 3], 7 - (n & 7)); n++; }
+        }
+      }
+      const maskFn = [
+        (x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+        (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => (x * y) % 2 + (x * y) % 3 === 0,
+        (x, y) => ((x * y) % 2 + (x * y) % 3) % 2 === 0, (x, y) => ((x + y) % 2 + (x * y) % 3) % 2 === 0];
+      const applyMask = (m) => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && maskFn[m](x, y)) M[y][x] = !M[y][x]; };
+      const penalty = () => {
+        let p = 0, dark = 0;
+        for (let y = 0; y < size; y++) for (let pass = 0; pass < 2; pass++) {
+          let run = 1;
+          for (let x = 1; x < size; x++) {
+            const a = pass ? M[x][y] : M[y][x], b = pass ? M[x - 1][y] : M[y][x - 1];
+            if (a === b) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1;
+          }
+        }
+        for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) { const c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+        for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (M[y][x]) dark++;
+        return p + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+      };
+      let best = 0, bestP = Infinity;
+      for (let m = 0; m < 8; m++) { applyMask(m); formatBits(m); const s = penalty(); if (s < bestP) { bestP = s; best = m; } applyMask(m); }
+      applyMask(best); formatBits(best);
+      return M;
+    }
+
+    function toSVG(text, { dark = '#000', light = '#fff', quiet = 4, label = '' } = {}) {
+      const M = encode(text), n = M.length, full = n + quiet * 2;
+      let d = '';
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (M[y][x]) d += `M${x + quiet} ${y + quiet}h1v1h-1z`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${full} ${full}" shape-rendering="crispEdges" role="img" aria-label="${label}"><rect width="${full}" height="${full}" fill="${light}"/><path d="${d}" fill="${dark}"/></svg>`;
+    }
+    return { encode, toSVG };
+  })();
+
+  /* Vẽ mã QR trỏ tới địa chỉ thật của trang (tự đổi theo nơi đăng) */
+  const pageURL = location.origin + location.pathname;
+  document.querySelectorAll('[data-qr]').forEach((el) => {
+    try { el.innerHTML = QR.toSVG(pageURL, { label: tr('qr.label') + ' ' + pageURL }); } catch (e) { el.closest('.qr-card')?.remove(); }
+  });
+  langHooks.push(() => document.querySelectorAll('[data-qr] svg').forEach((s) => s.setAttribute('aria-label', tr('qr.label') + ' ' + pageURL)));
+
+  /* ---------- Thẻ cá nhân: bấm để lật, nghiêng theo chuột ---------- */
+  document.querySelectorAll('.id-wrap').forEach((wrap) => {
+    const tilt = wrap.querySelector('.id-tilt');
+    const flip = wrap.querySelector('.id-flip');
+    const front = wrap.querySelector('.id-front'), back = wrap.querySelector('.id-back');
+    const sync = () => {
+      const on = wrap.classList.contains('is-flipped');
+      front.inert = on; back.inert = !on;
+      wrap.querySelectorAll('.id-flip-btn').forEach((b) => b.setAttribute('aria-pressed', String(on)));
+    };
+    const toggle = () => { wrap.classList.toggle('is-flipped'); sync(); };
+    sync();
+    flip.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;            // bấm link ở mặt sau thì không lật
+      const btn = e.target.closest('.id-flip-btn');
+      toggle();
+      if (btn) requestAnimationFrame(() => wrap.querySelector(wrap.classList.contains('is-flipped') ? '.id-back .id-flip-btn' : '.id-front .id-flip-btn').focus({ preventScroll: true }));
+    });
+    // Nghiêng nhẹ theo chuột (chỉ khi có chuột và không tắt hiệu ứng)
+    if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      wrap.addEventListener('pointermove', (e) => {
+        const r = wrap.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        tilt.classList.add('is-tilting');
+        tilt.style.setProperty('--ry', ((px - 0.5) * 16).toFixed(2) + 'deg');
+        tilt.style.setProperty('--rx', ((0.5 - py) * 12).toFixed(2) + 'deg');
+        wrap.querySelectorAll('.id-card').forEach((c) => { c.style.setProperty('--gx', (px * 100) + '%'); c.style.setProperty('--gy', (py * 100) + '%'); });
+      });
+      wrap.addEventListener('pointerleave', () => { tilt.classList.remove('is-tilting'); tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg'); });
+    }
+  });
+
+  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Header state ---------- */
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- Mobile menu ---------- */
+  const btn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const label = btn.querySelector('.menu-label');
+  const main = document.getElementById('main');
+  const setMenu = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    label.textContent = tr(open ? 'menu.close' : 'menu.open');
+    menu.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
+    main.inert = open; document.querySelector('.site-footer').inert = open;
+    if (open) menu.querySelector('a').focus();
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); btn.focus(); }
+  });
+  window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+  /* ---------- Active nav link ---------- */
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const sectionObs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach((a) => {
+        if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach((s) => sectionObs.observe(s));
+
+  /* ---------- Scroll reveal ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMQ.matches) {
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); ro.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach((el) => ro.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-in'));
+  }
+  reduceMQ.addEventListener('change', () => { if (reduceMQ.matches) reveals.forEach((el) => el.classList.add('is-in')); });
+
+  /* ---------- Card spotlight (pointer only) ---------- */
+  if (window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.card').forEach((c) => {
+      c.addEventListener('pointermove', (e) => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- Hero: flow field ---------- */
+  const canvas = document.getElementById('flow');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const hero = canvas.parentElement;
+  const BG = [0,0,0];
+
+  // Perlin "improved noise" (3D) — seeded
+  const perm = new Uint8Array(512);
+  (function seed(s) {
+    const p = Array.from({ length: 256 }, (_, i) => i);
+    let x = s >>> 0;
+    const rnd = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296);
+    for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+  })(2000); // seed: năm sinh
+  const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+  const lerp = (a, b, t) => a + t * (b - a);
+  const grad = (h, x, y, z) => { h &= 15; const u = h < 8 ? x : y, v = h < 4 ? y : (h === 12 || h === 14 ? x : z); return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); };
+  function noise(x, y, z) {
+    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+    x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+    const u = fade(x), v = fade(y), w = fade(z);
+    const A = perm[X] + Y, AA = perm[A] + Z, AB = perm[A + 1] + Z, B = perm[X + 1] + Y, BA = perm[B] + Z, BB = perm[B + 1] + Z;
+    return lerp(lerp(lerp(grad(perm[AA], x, y, z), grad(perm[BA], x - 1, y, z), u),
+                     lerp(grad(perm[AB], x, y - 1, z), grad(perm[BB], x - 1, y - 1, z), u), v),
+                lerp(lerp(grad(perm[AA + 1], x, y, z - 1), grad(perm[BA + 1], x - 1, y, z - 1), u),
+                     lerp(grad(perm[AB + 1], x, y - 1, z - 1), grad(perm[BB + 1], x - 1, y - 1, z - 1), u), v), w);
+  }
+
+  let W = 0, H = 0, dpr = 1, parts = [], t = 0, raf = 0, running = false, heroVisible = true;
+  const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
+  const SCALE = 0.0018, SPEED = 1.1, R = 170;
+
+  function spawn(p) {
+    p.x = Math.random() * W; p.y = Math.random() * H;
+    p.life = 120 + Math.random() * 260;
+    p.accent = Math.random() < 0.09;
+    return p;
+  }
+  function resize() {
+    const r = hero.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = `rgb(${BG})`; ctx.fillRect(0, 0, W, H);
+    const small = W < 768;
+    const n = Math.round(Math.min(small ? 420 : 1500, (W * H) / (small ? 900 : 950)));
+    parts = Array.from({ length: n }, () => spawn({}));
+  }
+  function step(withMouse) {
+    ctx.fillStyle = `rgba(${BG},0.045)`; ctx.fillRect(0, 0, W, H);
+    if (withMouse) { mouse.x += (mouse.tx - mouse.x) * 0.12; mouse.y += (mouse.ty - mouse.y) * 0.12; }
+    const pathW = new Path2D(), pathA = new Path2D();
+    for (const p of parts) {
+      const a = noise(p.x * SCALE, p.y * SCALE, t) * Math.PI * 4;
+      let vx = Math.cos(a) * SPEED, vy = Math.sin(a) * SPEED;
+      if (withMouse && mouse.active) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+        if (d < R && d > 0.1) {
+          const f = (1 - d / R) ** 2;
+          vx += (-dy / d) * f * 2.6 + (dx / d) * f * 0.8;
+          vy += (dx / d) * f * 2.6 + (dy / d) * f * 0.8;
+        }
+      }
+      const ox = p.x, oy = p.y;
+      p.x += vx; p.y += vy; p.life--;
+      if (p.life < 0 || p.x < -10 || p.x > W + 10 || p.y < -10 || p.y > H + 10) { spawn(p); continue; }
+      const path = p.accent ? pathA : pathW;
+      path.moveTo(ox, oy); path.lineTo(p.x, p.y);
+    }
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(237,234,227,0.42)'; ctx.stroke(pathW);
+    ctx.strokeStyle = 'rgba(34,211,122,0.9)'; ctx.stroke(pathA);
+    t += 0.0016;
+  }
+  function loop() { step(true); raf = requestAnimationFrame(loop); }
+  function start() { if (running || reduceMQ.matches || document.hidden || !heroVisible) return; running = true; raf = requestAnimationFrame(loop); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+  function renderStatic() {
+    stop(); resize();
+    for (let i = 0; i < 220; i++) step(false);
+  }
+  function init() { if (reduceMQ.matches) renderStatic(); else { resize(); start(); } }
+
+  let rt;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { if (reduceMQ.matches) renderStatic(); else resize(); }, 180);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = canvas.getBoundingClientRect();
+    mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top;
+    if (!mouse.active) { mouse.x = mouse.tx; mouse.y = mouse.ty; mouse.active = true; }
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mouse.active = false; });
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+  new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; heroVisible ? start() : stop(); }).observe(hero);
+  reduceMQ.addEventListener('change', () => { if (reduceMQ.matches) renderStatic(); else start(); });
+
+  init();
+
+  /* Áp dụng ngôn ngữ sau khi mọi thứ đã sẵn sàng */
+  langHooks.push(() => label.textContent = tr(btn.getAttribute('aria-expanded') === 'true' ? 'menu.close' : 'menu.open'));
+  applyLang(pickLang());
+})();
+</script>
+</body>
+</html>
